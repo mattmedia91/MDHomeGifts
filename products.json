@@ -1,0 +1,82 @@
+[
+  {
+    "id": "trinket-tray",
+    "name": "Handmade Epoxy Resin Trinket Tray",
+    "category": "Resin Art",
+    "price": 5,
+    "priceLabel": "$5",
+    "pricingType": "fixed",
+    "image": "images/trinket-tray.jpg",
+    "description": "Custom colors, shimmering glitter, pressed floral, and holiday themes sealed in glossy epoxy resin."
+  },
+  {
+    "id": "trinket-box",
+    "name": "Handmade Resin Trinket Box",
+    "category": "Resin Art",
+    "price": 10,
+    "priceLabel": "$10",
+    "pricingType": "fixed",
+    "image": "images/trinket-box.jpg",
+    "description": "Keepsake boxes poured to order with your choice of pigments, foil flakes, and finishes."
+  },
+  {
+    "id": "resin-ashtray",
+    "name": "Custom Epoxy Resin Ashtray",
+    "category": "Resin Art",
+    "price": 12,
+    "priceLabel": "$12",
+    "pricingType": "fixed",
+    "image": "images/resin-ashtray.jpg",
+    "description": "Custom themes, metallic flakes, holographic glitters, and durable UV-sealed finishes."
+  },
+  {
+    "id": "resin-shot-set",
+    "name": "Custom Resin Shot Set",
+    "category": "Resin Art",
+    "price": 25,
+    "priceLabel": "$25",
+    "pricingType": "fixed",
+    "image": "images/resin-shot-set.jpg",
+    "description": "Custom party, holiday, and personalized shot sets tailored for celebrations."
+  },
+  {
+    "id": "large-section-tray",
+    "name": "Large Section / Serving Tray",
+    "category": "Resin Art",
+    "price": 30,
+    "priceLabel": "$30",
+    "pricingType": "fixed",
+    "image": "images/large-section-tray.jpg",
+    "description": "Statement serving trays, multi-compartment organizers, and festive holiday tree platters."
+  },
+  {
+    "id": "snow-globe-tumbler",
+    "name": "Custom Snow Globe Tumbler",
+    "category": "Tumblers",
+    "price": 25,
+    "priceLabel": "From $25",
+    "pricingType": "starting",
+    "image": "images/snow-globe-tumbler.jpg",
+    "description": "Custom liquid snowglobe or glitter tumblers with holiday, character, or themed decals."
+  },
+  {
+    "id": "gift-basket",
+    "name": "Custom Gourmet & Celebration Gift Basket",
+    "category": "Gift Baskets",
+    "price": 0,
+    "priceLabel": "Custom Quote",
+    "pricingType": "quote",
+    "image": "images/gift-basket.jpg",
+    "description": "Featuring our 16-lb birthday basket: smoked salmon, cream cheese, capers, specialty cheeses & meats, crackers, cookies, scones & fresh fruit. Dietary restrictions met."
+  },
+  {
+    "id": "beaded-openers-pens",
+    "name": "Beaded Bottle Openers & Custom Pens",
+    "category": "Event & Holiday Gifts",
+    "price": 8,
+    "priceLabel": "From $8",
+    "pricingType": "starting",
+    "image": "images/beaded-openers-pens.jpg",
+    "description": "Focal-beaded pens, themed bottle openers, and resin accessories for gifts and events."
+  }
+]
