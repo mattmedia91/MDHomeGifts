@@ -78,5 +78,15 @@
     "pricingType": "starting",
     "image": "images/beaded-openers-pens.jpg",
     "description": "Focal-beaded pens, themed bottle openers, and resin accessories for gifts and events."
+  },
+  {
+    "id": "Mdcar",
+    "name": "Car",
+    "category": "Resin Art",
+    "price": 250,
+    "priceLabel": "From $250",
+    "pricingType": "starting",
+    "image": "images/6109.jpg",
+    "description": ""
   }
 ]
