@@ -1,0 +1,1490 @@
+<a href="https://instagram.com/mdhomegifts" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">Instagram: @mdhomegifts</a>
+          <span class="text-white/25">&bull;</span>
+          <a href="mailto:Dbennett0209@gmail.com" class="hover:text-gold transition-colors">Dbennett0209@gmail.com</a>
+          <span class="text-white/25">&bull;</span>
+          <a href="https://amdgift.etsy.com" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">Etsy (amdgift.etsy.com)</a>
+          <span class="text-white/25">|</span>
+          <button type="button" id="open-owner-manager-btn" class="text-cream/65 hover:text-gold transition-colors underline decoration-dotted">
+            Owner / Manage Shop
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/60">
+        <p>&copy; <span id="year"></span> M&amp;D's Home Gifts (AMD Home Gifts). All rights reserved.</p>
+        <p>Handcrafted with love in Wantage, New Jersey.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SHOP OWNER MANAGER MODAL (PIN-PROTECTED) ==================== -->
+  <div id="owner-modal" class="fixed inset-0 z-[70] hidden bg-plum/70 backdrop-blur-sm overflow-y-auto p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="owner-modal-title">
+    <div class="max-w-5xl mx-auto my-4 bg-cream rounded-3xl border border-terracotta/25 shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="bg-plum text-cream px-6 py-5 flex items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-gold">M&amp;D's Home Gifts &bull; Storefront Studio</span>
+          <h2 id="owner-modal-title" class="font-serif text-xl sm:text-2xl font-bold text-white">
+            Shop Owner Catalog &amp; Photo Manager
+          </h2>
+        </div>
+        <button type="button" id="close-owner-modal-btn" aria-label="Close Owner Manager"
+          class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- STEP A: PIN Unlock Screen -->
+      <div id="owner-lock-screen" class="p-8 sm:p-12 text-center max-w-md mx-auto">
+        <div class="w-14 h-14 rounded-2xl bg-blush text-terracotta flex items-center justify-center mx-auto mb-4">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-plum">Welcome Back, Desiree!</h3>
+        <p class="mt-2 text-sm text-muted">
+          Enter your 4-digit Owner PIN to add new items, upload photos, and update pricing.
+        </p>
+        <div class="mt-6">
+          <label for="owner-pin-input" class="sr-only">Owner PIN</label>
+          <input type="password" id="owner-pin-input" inputmode="numeric" maxlength="8" placeholder="Enter PIN (Default: 0209)"
+            class="w-full px-4 py-3.5 rounded-2xl bg-white border border-terracotta/25 text-center text-lg font-bold tracking-widest focus:border-terracotta outline-none" />
+          <p id="owner-pin-error" class="hidden mt-2 text-xs font-semibold text-terracotta">Incorrect PIN. Try again (default is 0209).</p>
+        </div>
+        <button type="button" id="unlock-owner-btn"
+          class="mt-5 w-full py-3.5 px-6 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm shadow-sm transition-all">
+          Unlock Catalog Manager
+        </button>
+      </div>
+
+      <!-- STEP B: Unlocked Owner Dashboard -->
+      <div id="owner-dashboard" class="hidden p-5 sm:p-8 space-y-6">
+        <!-- Status / Alert Banner -->
+        <div id="owner-status-banner" class="hidden p-4 rounded-2xl text-xs sm:text-sm font-semibold leading-relaxed"></div>
+
+        <!-- Top Action Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-terracotta/15">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" id="btn-new-product"
+              class="px-5 py-3 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm shadow-sm transition-all flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+              </svg>
+              <span>Add New Item</span>
+            </button>
+            <button type="button" id="btn-toggle-github-settings"
+              class="px-4 py-3 rounded-2xl bg-white hover:bg-blush text-plum border border-terracotta/20 font-semibold text-xs sm:text-sm transition-all flex items-center gap-2">
+              <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <span>1-Click GitHub Publish Setup</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" id="btn-download-catalog-json"
+              class="px-4 py-3 rounded-2xl bg-blush hover:bg-terracotta/15 text-plum border border-terracotta/20 font-semibold text-xs sm:text-sm transition-all">
+              Download products.json
+            </button>
+            <button type="button" id="btn-publish-github"
+              class="px-5 py-3 rounded-2xl bg-plum hover:bg-plum/90 text-white font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center gap-2">
+              <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+              </svg>
+              <span id="publish-github-label">Publish Live to GitHub</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible 1-Click GitHub Publishing & PIN Settings Panel -->
+        <div id="github-settings-panel" class="hidden bg-white rounded-2xl p-5 sm:p-6 border border-gold/40 space-y-4">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h4 class="font-serif text-lg font-bold text-plum">1-Click Live Website Publishing (GitHub Connection)</h4>
+              <p class="text-xs text-muted mt-1">
+                Connect your GitHub repository once on this device. When you click <strong>"Publish Live to GitHub"</strong>, any new photos you picked and your updated prices/descriptions go live on your website automatically in ~60 seconds.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div>
+              <label for="gh-owner" class="block text-xs font-bold text-plum mb-1">GitHub Username *</label>
+              <input type="text" id="gh-owner" placeholder="e.g., dbennett0209"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-terracotta/20 text-xs font-semibold outline-none focus:border-terracotta" />
+            </div>
+            <div>
+              <label for="gh-repo" class="block text-xs font-bold text-plum mb-1">Repository Name *</label>
+              <input type="text" id="gh-repo" placeholder="e.g., md-home-gifts"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-terracotta/20 text-xs font-semibold outline-none focus:border-terracotta" />
+            </div>
+            <div>
+              <label for="gh-branch" class="block text-xs font-bold text-plum mb-1">Branch</label>
+              <input type="text" id="gh-branch" value="main" placeholder="main"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-terracotta/20 text-xs font-semibold outline-none focus:border-terracotta" />
+            </div>
+            <div>
+              <label for="gh-token" class="block text-xs font-bold text-plum mb-1">GitHub Personal Access Token *</label>
+              <input type="password" id="gh-token" placeholder="github_pat_... or ghp_..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-terracotta/20 text-xs font-semibold outline-none focus:border-terracotta" />
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-terracotta/10 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <label for="new-owner-pin" class="text-xs font-bold text-plum">Change Owner PIN:</label>
+              <input type="text" id="new-owner-pin" inputmode="numeric" maxlength="8" placeholder="0209"
+                class="w-24 px-3 py-1.5 rounded-xl bg-cream border border-terracotta/20 text-xs font-bold text-center outline-none" />
+            </div>
+            <button type="button" id="btn-save-gh-settings"
+              class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs font-bold transition-colors">
+              Save Connection &amp; PIN
+            </button>
+          </div>
+        </div>
+
+        <!-- ADD / EDIT PRODUCT FORM CARD -->
+        <div id="product-editor-card" class="hidden bg-white rounded-3xl p-5 sm:p-7 border-2 border-terracotta/30 shadow-soft">
+          <div class="flex items-center justify-between pb-4 mb-5 border-b border-terracotta/15">
+            <h3 id="editor-card-title" class="font-serif text-xl font-bold text-plum">Add New Product</h3>
+            <button type="button" id="btn-cancel-product-edit" class="text-xs font-bold text-muted hover:text-terracotta">
+              Cancel
+            </button>
+          </div>
+
+          <input type="hidden" id="edit-product-index" value="-1" />
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Left 5 Cols: Photo Upload & Live Preview -->
+            <div class="lg:col-span-5 space-y-3">
+              <label class="block text-xs font-bold uppercase tracking-wider text-plum">Product Photo</label>
+              <div id="photo-dropzone"
+                class="relative rounded-2xl border-2 border-dashed border-terracotta/35 bg-cream hover:bg-blush/50 transition-colors p-4 text-center cursor-pointer">
+                <input type="file" id="edit-product-photo-file" accept="image/*" class="sr-only" />
+                <div id="photo-preview-wrapper" class="h-44 rounded-xl overflow-hidden bg-white border border-terracotta/10 flex flex-col items-center justify-center">
+                  <img id="edit-photo-preview-img" src="" alt="Product Preview" class="hidden w-full h-full object-cover" />
+                  <div id="edit-photo-placeholder" class="p-4 text-center">
+                    <svg class="w-10 h-10 text-terracotta mx-auto mb-2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <span class="block text-xs font-bold text-plum">Tap to Choose Photo from Phone or Computer</span>
+                    <span class="block text-[11px] text-muted mt-1">Auto-resized for fast mobile loading</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <input type="text" id="edit-product-image-path" placeholder="images/my-new-item.jpg"
+                  class="flex-1 px-3 py-2 rounded-xl bg-cream border border-terracotta/15 text-[11px] font-mono text-muted outline-none" />
+                <button type="button" id="btn-download-single-photo" class="hidden px-3 py-2 rounded-xl bg-blush text-terracotta text-[11px] font-bold hover:bg-terracotta hover:text-white transition-colors">
+                  Save Photo File
+                </button>
+              </div>
+            </div>
+
+            <!-- Right 7 Cols: Title, Category, Price & Description -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="edit-product-name" class="block text-xs font-bold text-plum mb-1">Item Name *</label>
+                  <input type="text" id="edit-product-name" placeholder="e.g., Custom Glitter Wine Tumbler"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-terracotta/20 text-sm font-semibold outline-none focus:border-terracotta" />
+                </div>
+
+                <div>
+                  <label for="edit-product-category" class="block text-xs font-bold text-plum mb-1">Category *</label>
+                  <input type="text" id="edit-product-category" list="category-suggestions" placeholder="Resin Art"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-terracotta/20 text-sm font-semibold outline-none focus:border-terracotta" />
+                  <datalist id="category-suggestions">
+                    <option value="Resin Art"></option>
+                    <option value="Tumblers"></option>
+                    <option value="Gift Baskets"></option>
+                    <option value="Event & Holiday Gifts"></option>
+                  </datalist>
+                </div>
+
+                <div>
+                  <label for="edit-product-pricing-type" class="block text-xs font-bold text-plum mb-1">Pricing Style</label>
+                  <select id="edit-product-pricing-type"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-terracotta/20 text-sm font-semibold outline-none focus:border-terracotta">
+                    <option value="fixed">Fixed Price (e.g., $15)</option>
+                    <option value="starting">Starting At (e.g., From $25)</option>
+                    <option value="quote">Custom Quote (No fixed price)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="edit-product-price" class="block text-xs font-bold text-plum mb-1">Price ($ USD)</label>
+                  <input type="number" id="edit-product-price" min="0" step="0.5" placeholder="15"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-terracotta/20 text-sm font-semibold outline-none focus:border-terracotta" />
+                </div>
+              </div>
+
+              <div>
+                <label for="edit-product-description" class="block text-xs font-bold text-plum mb-1">Item Description *</label>
+                <textarea id="edit-product-description" rows="3" placeholder="Describe sizes, colors, customization options, or what's included..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-terracotta/20 text-sm outline-none focus:border-terracotta"></textarea>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
+                <button type="button" id="btn-save-product-item"
+                  class="px-6 py-3 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm shadow-sm transition-all">
+                  Save Item to Catalog
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CURRENT CATALOG ITEMS LIST (REORDER / EDIT / DELETE) -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-serif text-lg font-bold text-plum">
+              Your Catalog Items (<span id="owner-item-count">0</span>)
+            </h3>
+            <button type="button" id="btn-reset-default-catalog" class="text-xs font-semibold text-muted hover:text-terracotta underline">
+              Reset to Default Catalog
+            </button>
+          </div>
+          <div id="owner-products-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1">
+            <!-- Rendered by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    /**
+     * ============================================================================
+     * CONFIGURATION FOR DESIREE BENNETT (M&D'S HOME GIFTS)
+     * ============================================================================
+     * Paste your Google Apps Script Web App URL inside the quotes below so every
+     * custom order is automatically added to your Google Sheet AND emailed to
+     * Dbennett0209@gmail.com!
+     */
+    const ORDER_WEBHOOK_URL = "";
+
+    const OWNER_EMAIL = "Dbennett0209@gmail.com";
+    const STORAGE_KEY = "md_home_gifts_order_draft_v2";
+    const CATALOG_OVERRIDE_KEY = "md_home_gifts_catalog_override_v1";
+    const OWNER_CONFIG_KEY = "md_home_gifts_owner_config_v1";
+
+    /**
+     * Built-in fallback catalog used if ./products.json is not yet uploaded or
+     * when previewing standalone. When ./products.json exists in your GitHub
+     * repo, it automatically loads from there!
+     */
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "trinket-tray",
+        name: "Handmade Epoxy Resin Trinket Tray",
+        category: "Resin Art",
+        price: 5,
+        priceLabel: "$5",
+        pricingType: "fixed",
+        image: "images/trinket-tray.jpg",
+        description: "Custom colors, shimmering glitter, pressed floral, and holiday themes sealed in glossy epoxy resin."
+      },
+      {
+        id: "trinket-box",
+        name: "Handmade Resin Trinket Box",
+        category: "Resin Art",
+        price: 10,
+        priceLabel: "$10",
+        pricingType: "fixed",
+        image: "images/trinket-box.jpg",
+        description: "Heart-shaped, geometric, and lidded keepsake boxes poured to order with your choice of pigments and foil flakes."
+      },
+      {
+        id: "resin-ashtray",
+        name: "Custom Epoxy Resin Ashtray",
+        category: "Resin Art",
+        price: 12,
+        priceLabel: "$12",
+        pricingType: "fixed",
+        image: "images/resin-ashtray.jpg",
+        description: "Custom themes, metallic flakes, holographic glitters, and durable UV-sealed finishes in star, octagon, or round molds."
+      },
+      {
+        id: "resin-shot-set",
+        name: "Custom Resin Shot Set",
+        category: "Resin Art",
+        price: 25,
+        priceLabel: "$25",
+        pricingType: "fixed",
+        image: "images/resin-shot-set.jpg",
+        description: "Custom party, holiday, and personalized shot glasses with matching serving tray tailored for celebrations."
+      },
+      {
+        id: "large-section-tray",
+        name: "Large Section / Serving Tray",
+        category: "Resin Art",
+        price: 30,
+        priceLabel: "$30",
+        pricingType: "fixed",
+        image: "images/large-section-tray.jpg",
+        description: "Statement serving trays, multi-compartment vanity organizers, and festive holiday tree platters."
+      },
+      {
+        id: "snow-globe-tumbler",
+        name: "Custom Snow Globe Tumbler",
+        category: "Tumblers",
+        price: 25,
+        priceLabel: "From $25",
+        pricingType: "starting",
+        image: "images/snow-globe-tumbler.jpg",
+        description: "One-of-a-kind liquid snowglobe or dry glitter tumblers with UV-resin sealed tops. Holiday, character, gothic & custom decals."
+      },
+      {
+        id: "gift-basket",
+        name: "Custom Gourmet & Celebration Gift Basket",
+        category: "Gift Baskets",
+        price: 0,
+        priceLabel: "Custom Quote",
+        pricingType: "quote",
+        image: "images/gift-basket.jpg",
+        description: "Featuring our 16-lb birthday basket: smoked salmon, cream cheese, capers, specialty cheeses & meats, crackers, cookies, scones & fresh fruit — dietary restrictions met!"
+      },
+      {
+        id: "beaded-openers-pens",
+        name: "Beaded Bottle Openers & Custom Pens",
+        category: "Event & Holiday Gifts",
+        price: 8,
+        priceLabel: "From $8",
+        pricingType: "starting",
+        image: "images/beaded-openers-pens.jpg",
+        description: "Focal-beaded pens, patriotic & themed bottle openers, and resin keychains for party favors, stocking stuffers & teacher gifts."
+      }
+    ];
+
+    let activeProducts = [...DEFAULT_PRODUCTS];
+    let currentFilter = "All";
+
+    // Temporary map of newly uploaded compressed photos (path -> { base64, dataUrl, fileName })
+    const pendingPhotoUploads = {};
+    let currentEditorPhotoDataUrl = "";
+    let currentEditorPhotoBase64 = "";
+    let currentEditorPhotoFilename = "";
+    let isOwnerUnlocked = false;
+
+    // Safe event listener helper to prevent null element errors
+    function bindEvent(id, eventName, handler) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener(eventName, handler);
+      }
+      return el;
+    }
+
+    function initNavigationAndYear() {
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const iconOpen = document.getElementById("menu-icon-open");
+      const iconClose = document.getElementById("menu-icon-close");
+
+      if (mobileMenuBtn && mobileMenu && iconOpen && iconClose) {
+        mobileMenuBtn.addEventListener("click", () => {
+          const isHidden = mobileMenu.classList.contains("hidden");
+          mobileMenu.classList.toggle("hidden", !isHidden);
+          iconOpen.classList.toggle("hidden", isHidden);
+          iconClose.classList.toggle("hidden", !isHidden);
+        });
+
+        document.querySelectorAll(".mobile-nav-link").forEach(link => {
+          link.addEventListener("click", () => {
+            mobileMenu.classList.add("hidden");
+            iconOpen.classList.remove("hidden");
+            iconClose.classList.add("hidden");
+          });
+        });
+      }
+    }
+
+    // Bespoke SVG Fallback when product photo hasn't been uploaded yet
+    function getCategorySvgFallback(category) {
+      const cat = (category || "").toLowerCase();
+      if (cat.includes("tumbler")) {
+        return `<svg class="w-16 h-16 text-terracotta" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 6h8l-.8 14H8.8L8 6zM7 6h10M12 2v4"/></svg>`;
+      }
+      if (cat.includes("basket")) {
+        return `<svg class="w-16 h-16 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 11h14l-1.5 8h-11L5 11zm3 0l4-6 4 6M12 11v8"/></svg>`;
+      }
+      if (cat.includes("event") || cat.includes("holiday")) {
+        return `<svg class="w-16 h-16 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>`;
+      }
+      return `<svg class="w-16 h-16 text-terracotta" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.6 5.26L20.4 9.1l-4.2 4.09.99 5.78L12 16.24l-5.19 2.73.99-5.78-4.2-4.09 5.8-.84L12 3z"/></svg>`;
+    }
+
+    // Resolve product image source (uses local preview dataUrl if freshly uploaded, otherwise path)
+    function resolveProductImageSrc(item) {
+      if (item.previewDataUrl) return item.previewDataUrl;
+      if (item.image && pendingPhotoUploads[item.image]) {
+        return pendingPhotoUploads[item.image].dataUrl;
+      }
+      return item.image || "";
+    }
+
+    // Render Category Filter Pills
+    function renderCategoryTabs() {
+      const tabsContainer = document.getElementById("category-tabs");
+      if (!tabsContainer) return;
+
+      const uniqueCategories = ["All", ...new Set(activeProducts.map(p => p.category).filter(Boolean))];
+      if (!uniqueCategories.includes(currentFilter)) {
+        currentFilter = "All";
+      }
+
+      tabsContainer.innerHTML = uniqueCategories.map(cat => {
+        const isActive = cat === currentFilter;
+        const activeClasses = isActive
+          ? "bg-terracotta text-white shadow-sm"
+          : "bg-white text-plum border border-terracotta/20 hover:bg-blush";
+        return `
+          <button type="button" data-filter="${cat}"
+            class="filter-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${activeClasses}">
+            ${cat}
+          </button>
+        `;
+      }).join("");
+
+      tabsContainer.querySelectorAll(".filter-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.getAttribute("data-filter");
+          renderCategoryTabs();
+          renderCatalogCards();
+        });
+      });
+    }
+
+    // Render Catalog Product Cards
+    function renderCatalogCards() {
+      const grid = document.getElementById("catalog-grid");
+      if (!grid) return;
+
+      const filtered = currentFilter === "All"
+        ? activeProducts
+        : activeProducts.filter(p => p.category === currentFilter);
+
+      grid.innerHTML = filtered.map(item => {
+        const displayPrice = item.priceLabel || (item.price > 0 ? `$${item.price}` : "Custom Quote");
+        const imgSrc = resolveProductImageSrc(item);
+
+        return `
+          <article class="catalog-card bg-white rounded-3xl p-6 border border-terracotta/15 shadow-soft flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-blush text-terracotta text-xs font-bold">${item.category}</span>
+                <span class="font-serif text-lg font-bold text-plum">${displayPrice}</span>
+              </div>
+
+              <div class="relative h-44 rounded-2xl bg-gradient-to-br from-blush via-cream to-goldLight/60 overflow-hidden mb-5 border border-terracotta/10 flex items-center justify-center">
+                ${imgSrc ? `
+                  <img src="${imgSrc}" alt="${item.name}" loading="lazy"
+                    class="w-full h-full object-cover"
+                    onerror="this.onerror=null; const fb = this.nextElementSibling; if (fb) fb.classList.remove('hidden'); this.remove();" />
+                  <div class="hidden flex flex-col items-center justify-center p-4 text-center">
+                    ${getCategorySvgFallback(item.category)}
+                    <span class="mt-2 text-[11px] font-semibold text-muted">Handcrafted to Order</span>
+                  </div>
+                ` : `
+                  <div class="flex flex-col items-center justify-center p-4 text-center">
+                    ${getCategorySvgFallback(item.category)}
+                    <span class="mt-2 text-[11px] font-semibold text-muted">Handcrafted to Order</span>
+                  </div>
+                `}
+              </div>
+
+              <h3 class="font-serif text-xl font-bold text-plum">${item.name}</h3>
+              <p class="mt-2 text-sm text-muted leading-relaxed">${item.description || ""}</p>
+            </div>
+
+            <button type="button" onclick="selectCatalogItem('${item.id}')"
+              class="mt-6 w-full py-3 px-4 rounded-xl bg-blush hover:bg-terracotta text-terracotta hover:text-white font-semibold text-sm transition-colors">
+              Customize This Item (${displayPrice})
+            </button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Render Order Form Item Checkboxes from Active Products
+    function renderOrderItemsList() {
+      const container = document.getElementById("items-container");
+      if (!container) return;
+
+      container.innerHTML = activeProducts.map(item => {
+        const unitPrice = parseFloat(item.price) || 0;
+        const priceNote = item.priceLabel || (unitPrice > 0 ? `$${unitPrice.toFixed(2)} each` : "Custom Quote");
+        const isQuoteOrStarting = item.pricingType === "quote" || item.pricingType === "starting" || unitPrice === 0;
+        const cardBg = isQuoteOrStarting ? "bg-goldLight/25 border-gold/30" : "bg-cream border-terracotta/15";
+
+        return `
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border ${cardBg}">
+            <label class="flex items-center gap-3 cursor-pointer flex-1">
+              <input type="checkbox"
+                data-item-key="${item.id}"
+                data-item-name="${item.name}"
+                data-item-price="${unitPrice}"
+                data-pricing-type="${item.pricingType || (unitPrice > 0 ? 'fixed' : 'quote')}"
+                class="item-checkbox w-5 h-5 rounded accent-terracotta cursor-pointer" />
+              <div>
+                <span class="block font-semibold text-sm text-plum">${item.name}</span>
+                <span class="text-xs ${isQuoteOrStarting ? 'text-gold font-semibold' : 'text-muted'}">${priceNote}</span>
+              </div>
+            </label>
+            <div class="flex items-center gap-2">
+              <label for="qty-${item.id}" class="sr-only">Quantity for ${item.name}</label>
+              <input type="number" id="qty-${item.id}" data-qty-for="${item.id}" min="1" max="50" value="1"
+                class="item-qty w-16 px-2.5 py-2 rounded-xl bg-white border border-terracotta/20 text-center text-sm font-semibold" />
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Refresh entire storefront (Catalog + Order Form + Owner List)
+    function refreshAllCatalogViews() {
+      renderCategoryTabs();
+      renderCatalogCards();
+      renderOrderItemsList();
+      loadDraft();
+      updateOrderSummary();
+      if (isOwnerUnlocked) {
+        renderOwnerProductsList();
+      }
+    }
+
+    // Load products from local owner draft OR ./products.json OR DEFAULT_PRODUCTS
+    async function initCatalog() {
+      let loadedFromServer = false;
+      try {
+        const response = await fetch("./products.json", { cache: "no-store" });
+        if (response.ok) {
+          const data = await response.json();
+          if (Array.isArray(data) && data.length > 0) {
+            activeProducts = data;
+            loadedFromServer = true;
+          }
+        }
+      } catch (err) {
+        // Fallback to local override or DEFAULT_PRODUCTS
+      }
+
+      // Check if Desiree has local edits saved on this browser
+      try {
+        const localCatalogRaw = localStorage.getItem(CATALOG_OVERRIDE_KEY);
+        if (localCatalogRaw) {
+          const parsedLocal = JSON.parse(localCatalogRaw);
+          if (Array.isArray(parsedLocal) && parsedLocal.length > 0) {
+            activeProducts = parsedLocal;
+          }
+        }
+      } catch (e) {}
+
+      refreshAllCatalogViews();
+
+      // Open Owner Manager automatically if URL has #manage
+      if (window.location.hash === "#manage") {
+        openOwnerModal();
+      }
+    }
+
+    // Pre-select Item from Catalog Card ("Customize This Item")
+    function selectCatalogItem(itemId) {
+      const checkbox = document.querySelector(`.item-checkbox[data-item-key="${itemId}"]`);
+      if (checkbox) {
+        checkbox.checked = true;
+      }
+      saveDraftSilently();
+      updateOrderSummary();
+      document.getElementById("custom-order").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Collect Order Data
+    function getOrderData() {
+      const name = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim();
+      const email = document.getElementById("cust-email").value.trim();
+      const replyMethod = document.getElementById("reply-method").value;
+      const occasion = document.getElementById("occasion").value;
+      const neededDate = document.getElementById("needed-date").value;
+      const colorTheme = document.getElementById("color-theme").value.trim();
+      const personalization = document.getElementById("personalization").value.trim();
+      const fulfillmentEl = document.querySelector('input[name="fulfillment"]:checked');
+      const fulfillment = fulfillmentEl ? fulfillmentEl.value : "Pickup in Wantage / Sussex, NJ";
+
+      const selectedItems = [];
+      let baseTotal = 0;
+      let hasVariableOrQuote = false;
+
+      document.querySelectorAll(".item-checkbox").forEach(cb => {
+        if (cb.checked) {
+          const key = cb.getAttribute("data-item-key");
+          const itemName = cb.getAttribute("data-item-name");
+          const unitPrice = parseFloat(cb.getAttribute("data-item-price")) || 0;
+          const pricingType = cb.getAttribute("data-pricing-type");
+          const qtyInput = document.querySelector(`.item-qty[data-qty-for="${key}"]`);
+          const qty = Math.max(1, parseInt(qtyInput ? qtyInput.value : "1", 10) || 1);
+
+          if (unitPrice > 0) {
+            const lineTotal = unitPrice * qty;
+            baseTotal += lineTotal;
+            if (pricingType === "starting") {
+              hasVariableOrQuote = true;
+              selectedItems.push(`- ${qty}x ${itemName} (From $${unitPrice} ea = $${lineTotal}+)`);
+            } else {
+              selectedItems.push(`- ${qty}x ${itemName} ($${unitPrice} ea = $${lineTotal})`);
+            }
+          } else {
+            hasVariableOrQuote = true;
+            selectedItems.push(`- ${qty}x ${itemName} (Custom Quote)`);
+          }
+        }
+      });
+
+      const dietaryList = Array.from(document.querySelectorAll(".dietary-checkbox:checked")).map(cb => cb.value);
+
+      return {
+        name,
+        phone,
+        email,
+        replyMethod,
+        selectedItems,
+        baseTotal,
+        hasVariableOrQuote,
+        occasion,
+        neededDate,
+        colorTheme,
+        personalization,
+        dietaryList,
+        fulfillment
+      };
+    }
+
+    // Format Human-Readable Order Summary
+    function formatOrderText(data, orderId = null) {
+      const lines = [
+        "M&D'S HOME GIFTS — CUSTOM ORDER REQUEST",
+        orderId ? `Order Reference ID: ${orderId}` : null,
+        "========================================",
+        `Customer: ${data.name || "[Your Name]"}`,
+        `Phone / SMS: ${data.phone || "[Your Phone]"}`,
+        `Email: ${data.email || "[Your Email]"}`,
+        `Preferred Reply: ${data.replyMethod}`,
+        "",
+        "ITEMS REQUESTED:",
+        data.selectedItems.length > 0 ? data.selectedItems.join("\n") : "- [Select items above]",
+        `Estimated Base Total: $${data.baseTotal.toFixed(2)}${data.hasVariableOrQuote ? " + Custom Quote / Options" : ""}`,
+        "",
+        "PERSONALIZATION & NOTES:",
+        `Occasion: ${data.occasion}`,
+        `Target Date: ${data.neededDate || "Flexible"}`,
+        `Colors / Theme / Name: ${data.colorTheme || "Not specified"}`,
+        `Basket / Custom Notes: ${data.personalization || "None"}`,
+        `Dietary Restrictions: ${data.dietaryList.length > 0 ? data.dietaryList.join(", ") : "None"}`,
+        "",
+        "FULFILLMENT:",
+        `Method: ${data.fulfillment}`
+      ].filter(line => line !== null);
+
+      return lines.join("\n");
+    }
+
+    function updateOrderSummary() {
+      const data = getOrderData();
+      document.getElementById("base-estimate").textContent = `$${data.baseTotal.toFixed(2)}`;
+
+      const quoteNote = document.getElementById("quote-note");
+      if (data.hasVariableOrQuote) {
+        quoteNote.classList.remove("hidden");
+      } else {
+        quoteNote.classList.add("hidden");
+      }
+
+      document.getElementById("order-summary-preview").value = formatOrderText(data);
+    }
+
+    // Inline Feedback Banner (never uses alert())
+    function showFeedback(htmlMessage, type = "info") {
+      const box = document.getElementById("form-feedback");
+      box.innerHTML = htmlMessage;
+      box.classList.remove("hidden", "bg-terracotta/15", "text-terracotta", "bg-goldLight/65", "text-plum", "bg-emerald-50", "text-emerald-900", "border", "border-emerald-200");
+
+      if (type === "error") {
+        box.classList.add("bg-terracotta/15", "text-terracotta");
+      } else if (type === "success") {
+        box.classList.add("bg-emerald-50", "text-emerald-900", "border", "border-emerald-200");
+      } else {
+        box.classList.add("bg-goldLight/65", "text-plum");
+      }
+    }
+
+    function validateOrder(data) {
+      if (!data.name || !data.phone || !data.email) {
+        showFeedback("Please enter your Full Name, Phone/SMS Number, and Email Address in Step 1 first.", "error");
+        return false;
+      }
+      if (data.selectedItems.length === 0) {
+        showFeedback("Please check at least one item in Step 2 to include in your order request.", "error");
+        return false;
+      }
+      return true;
+    }
+
+    function generateOrderId() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      return `MD-${y}-${rand}`;
+    }
+
+    // Primary Submit: Send directly to Google Sheet + Email Alert via Google Apps Script Webhook
+    bindEvent("btn-submit-sheet", "click", async () => {
+      const data = getOrderData();
+      if (!validateOrder(data)) return;
+
+      const orderId = generateOrderId();
+      const fullSummary = formatOrderText(data, orderId);
+
+      // Update preview box with Order ID
+      const previewEl = document.getElementById("order-summary-preview");
+      if (previewEl) previewEl.value = fullSummary;
+
+      if (ORDER_WEBHOOK_URL && ORDER_WEBHOOK_URL.trim().startsWith("http")) {
+        const btnLabel = document.getElementById("submit-btn-label");
+        const originalText = btnLabel ? btnLabel.textContent : "Submit Custom Order";
+        if (btnLabel) btnLabel.textContent = "Sending Order...";
+
+        const payload = {
+          orderId: orderId,
+          timestamp: new Date().toLocaleString(),
+          name: data.name,
+          phone: data.phone,
+          email: data.email,
+          replyMethod: data.replyMethod,
+          items: data.selectedItems.join(" | "),
+          estimatedTotal: `$${data.baseTotal.toFixed(2)}${data.hasVariableOrQuote ? "+" : ""}`,
+          occasion: data.occasion,
+          neededDate: data.neededDate || "Flexible",
+          colorTheme: data.colorTheme,
+          personalization: data.personalization,
+          dietary: data.dietaryList.join(", ") || "None",
+          fulfillment: data.fulfillment,
+          summaryText: fullSummary
+        };
+
+        try {
+          await fetch(ORDER_WEBHOOK_URL.trim(), {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+
+          showFeedback(
+            `<strong>Order Submitted! Reference ID: ${orderId}</strong><br/>Your request has been logged to Desiree's order sheet and emailed to <strong>${OWNER_EMAIL}</strong>. Desiree will reach out via <strong>${data.replyMethod}</strong> shortly!`,
+            "success"
+          );
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        } catch (err) {
+          showFeedback(
+            `We couldn't reach the automated sheet right now. Please click <strong>"Open in Email App"</strong> or <strong>"Copy Order Summary"</strong> below to send Order <strong>${orderId}</strong> directly!`,
+            "error"
+          );
+        } finally {
+          if (btnLabel) btnLabel.textContent = originalText;
+        }
+      } else {
+        const subject = encodeURIComponent(`Custom Order ${orderId} from ${data.name} - M&D's Home Gifts`);
+        const body = encodeURIComponent(fullSummary);
+        showFeedback(
+          `<strong>Order Reference ${orderId} Ready!</strong><br/>Opening your email app addressed to <strong>${OWNER_EMAIL}</strong>.`,
+          "info"
+        );
+        window.location.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+      }
+    });
+
+    // Backup Button 1: Open in Email App (mailto:Dbennett0209@gmail.com)
+    bindEvent("btn-send-email", "click", () => {
+      const data = getOrderData();
+      if (!validateOrder(data)) return;
+
+      const orderId = generateOrderId();
+      const subject = encodeURIComponent(`Custom Order ${orderId} from ${data.name} - M&D's Home Gifts`);
+      const body = encodeURIComponent(formatOrderText(data, orderId));
+      showFeedback(`Opening your email app addressed to <strong>${OWNER_EMAIL}</strong>...`, "info");
+      window.location.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+    });
+
+    // Backup Button 2: Copy Order Summary for FB / IG DM / SMS
+    bindEvent("btn-copy-order", "click", () => {
+      const data = getOrderData();
+      if (!validateOrder(data)) return;
+
+      const summaryArea = document.getElementById("order-summary-preview");
+      if (!summaryArea) return;
+      summaryArea.select();
+      summaryArea.setSelectionRange(0, 99999);
+
+      try {
+        document.execCommand("copy");
+        const label = document.getElementById("copy-btn-label");
+        const originalText = label ? label.textContent : "Copy Order Summary";
+        if (label) label.textContent = "Copied to Clipboard!";
+        showFeedback("Order summary copied! Paste it into Facebook Messenger, Instagram DM (@mdhomegifts), or a text to 862-432-5147.", "success");
+        setTimeout(() => { if (label) label.textContent = originalText; }, 3000);
+      } catch (err) {
+        showFeedback("Please select and copy the text inside the order summary box above.", "error");
+      }
+    });
+
+    // Auto-save Draft in localStorage
+    function saveDraftSilently() {
+      try {
+        const itemsState = {};
+        document.querySelectorAll(".item-checkbox").forEach(cb => {
+          const key = cb.getAttribute("data-item-key");
+          const qtyEl = document.querySelector(`.item-qty[data-qty-for="${key}"]`);
+          itemsState[key] = { checked: cb.checked, qty: qtyEl ? qtyEl.value : "1" };
+        });
+
+        const dietaryChecked = Array.from(document.querySelectorAll(".dietary-checkbox:checked")).map(cb => cb.value);
+        const fulfillmentEl = document.querySelector('input[name="fulfillment"]:checked');
+
+        const draft = {
+          name: document.getElementById("cust-name").value,
+          phone: document.getElementById("cust-phone").value,
+          email: document.getElementById("cust-email").value,
+          replyMethod: document.getElementById("reply-method").value,
+          occasion: document.getElementById("occasion").value,
+          neededDate: document.getElementById("needed-date").value,
+          colorTheme: document.getElementById("color-theme").value,
+          personalization: document.getElementById("personalization").value,
+          fulfillment: fulfillmentEl ? fulfillmentEl.value : "",
+          itemsState,
+          dietaryChecked
+        };
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+      } catch (e) {}
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const draft = JSON.parse(raw);
+
+        if (draft.name) document.getElementById("cust-name").value = draft.name;
+        if (draft.phone) document.getElementById("cust-phone").value = draft.phone;
+        if (draft.email) document.getElementById("cust-email").value = draft.email;
+        if (draft.replyMethod) document.getElementById("reply-method").value = draft.replyMethod;
+        if (draft.occasion) document.getElementById("occasion").value = draft.occasion;
+        if (draft.neededDate) document.getElementById("needed-date").value = draft.neededDate;
+        if (draft.colorTheme) document.getElementById("color-theme").value = draft.colorTheme;
+        if (draft.personalization) document.getElementById("personalization").value = draft.personalization;
+
+        if (draft.fulfillment) {
+          const radio = document.querySelector(`input[name="fulfillment"][value="${draft.fulfillment}"]`);
+          if (radio) radio.checked = true;
+        }
+
+        if (draft.itemsState) {
+          Object.entries(draft.itemsState).forEach(([key, state]) => {
+            const cb = document.querySelector(`.item-checkbox[data-item-key="${key}"]`);
+            const qty = document.querySelector(`.item-qty[data-qty-for="${key}"]`);
+            if (cb) cb.checked = !!state.checked;
+            if (qty && state.qty) qty.value = state.qty;
+          });
+        }
+
+        if (Array.isArray(draft.dietaryChecked)) {
+          document.querySelectorAll(".dietary-checkbox").forEach(cb => {
+            cb.checked = draft.dietaryChecked.includes(cb.value);
+          });
+        }
+      } catch (e) {}
+    }
+    bindEvent("order-form", "input", () => {
+      saveDraftSilently();
+      updateOrderSummary();
+    });
+    bindEvent("order-form", "change", () => {
+      saveDraftSilently();
+      updateOrderSummary();
+    });
+
+    bindEvent("btn-clear-form", "click", () => {
+      const orderForm = document.getElementById("order-form");
+      if (orderForm) orderForm.reset();
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      updateOrderSummary();
+      showFeedback("Form cleared.", "info");
+    });
+
+    /**
+     * ============================================================================
+     * SHOP OWNER MANAGER LOGIC (ADD / EDIT / PHOTO UPLOAD / 1-CLICK GITHUB PUBLISH)
+     * ============================================================================
+     */
+    function getOwnerConfig() {
+      try {
+        const raw = localStorage.getItem(OWNER_CONFIG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            pin: parsed.pin || "0209",
+            ghOwner: parsed.ghOwner || "",
+            ghRepo: parsed.ghRepo || "",
+            ghBranch: parsed.ghBranch || "main",
+            ghToken: parsed.ghToken || ""
+          };
+        }
+      } catch (e) {}
+      return { pin: "0209", ghOwner: "", ghRepo: "", ghBranch: "main", ghToken: "" };
+    }
+
+    function saveOwnerConfig(cfg) {
+      try {
+        localStorage.setItem(OWNER_CONFIG_KEY, JSON.stringify(cfg));
+      } catch (e) {}
+    }
+
+    function showOwnerBanner(htmlMsg, type = "info") {
+      const banner = document.getElementById("owner-status-banner");
+      banner.innerHTML = htmlMsg;
+      banner.classList.remove("hidden", "bg-terracotta/15", "text-terracotta", "bg-emerald-50", "text-emerald-900", "border", "border-emerald-200", "bg-goldLight/60", "text-plum");
+      if (type === "error") {
+        banner.classList.add("bg-terracotta/15", "text-terracotta");
+      } else if (type === "success") {
+        banner.classList.add("bg-emerald-50", "text-emerald-900", "border", "border-emerald-200");
+      } else {
+        banner.classList.add("bg-goldLight/60", "text-plum");
+      }
+    }
+
+    function openOwnerModal() {
+      document.getElementById("owner-modal").classList.remove("hidden");
+      if (isOwnerUnlocked) {
+        document.getElementById("owner-lock-screen").classList.add("hidden");
+        document.getElementById("owner-dashboard").classList.remove("hidden");
+        renderOwnerProductsList();
+      } else {
+        document.getElementById("owner-lock-screen").classList.remove("hidden");
+        document.getElementById("owner-dashboard").classList.add("hidden");
+        document.getElementById("owner-pin-input").value = "";
+        document.getElementById("owner-pin-error").classList.add("hidden");
+        setTimeout(() => document.getElementById("owner-pin-input").focus(), 100);
+      }
+    }
+
+    function closeOwnerModal() {
+      const modal = document.getElementById("owner-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    bindEvent("open-owner-manager-btn", "click", openOwnerModal);
+    bindEvent("close-owner-modal-btn", "click", closeOwnerModal);
+
+    // PIN Unlock Handler
+    function attemptOwnerUnlock() {
+      const pinInput = document.getElementById("owner-pin-input");
+      const entered = pinInput ? pinInput.value.trim() : "";
+      const cfg = getOwnerConfig();
+      if (entered === cfg.pin) {
+        isOwnerUnlocked = true;
+        document.getElementById("owner-lock-screen")?.classList.add("hidden");
+        document.getElementById("owner-dashboard")?.classList.remove("hidden");
+
+        // Populate saved GitHub settings into inputs
+        const ghOwnerEl = document.getElementById("gh-owner");
+        const ghRepoEl = document.getElementById("gh-repo");
+        const ghBranchEl = document.getElementById("gh-branch");
+        const ghTokenEl = document.getElementById("gh-token");
+        const newPinEl = document.getElementById("new-owner-pin");
+
+        if (ghOwnerEl) ghOwnerEl.value = cfg.ghOwner;
+        if (ghRepoEl) ghRepoEl.value = cfg.ghRepo;
+        if (ghBranchEl) ghBranchEl.value = cfg.ghBranch || "main";
+        if (ghTokenEl) ghTokenEl.value = cfg.ghToken;
+        if (newPinEl) newPinEl.value = cfg.pin;
+
+        renderOwnerProductsList();
+      } else {
+        document.getElementById("owner-pin-error")?.classList.remove("hidden");
+      }
+    }
+
+    bindEvent("unlock-owner-btn", "click", attemptOwnerUnlock);
+    bindEvent("owner-pin-input", "keydown", e => {
+      if (e.key === "Enter") attemptOwnerUnlock();
+    });
+
+    // Toggle GitHub Connection Settings Panel
+    bindEvent("btn-toggle-github-settings", "click", () => {
+      document.getElementById("github-settings-panel")?.classList.toggle("hidden");
+    });
+
+    bindEvent("btn-save-gh-settings", "click", () => {
+      const cfg = getOwnerConfig();
+      const newPin = document.getElementById("new-owner-pin")?.value.trim() || "";
+      cfg.ghOwner = document.getElementById("gh-owner")?.value.trim() || "";
+      cfg.ghRepo = document.getElementById("gh-repo")?.value.trim() || "";
+      cfg.ghBranch = document.getElementById("gh-branch")?.value.trim() || "main";
+      cfg.ghToken = document.getElementById("gh-token")?.value.trim() || "";
+      if (newPin.length >= 4) {
+        cfg.pin = newPin;
+      }
+      saveOwnerConfig(cfg);
+      showOwnerBanner("GitHub connection & PIN settings saved in this browser!", "success");
+    });
+
+    // Slugify helper for clean IDs & filenames
+    function slugifyText(text) {
+      return (text || "custom-item")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "custom-item";
+    }
+
+    // Client-side Photo Compression (~800px max width, JPEG 0.84 quality)
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = event => {
+          const img = new Image();
+          img.onload = () => {
+            const maxWidth = 850;
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.84);
+            const base64 = dataUrl.split(",")[1];
+            resolve({ dataUrl, base64 });
+          };
+          img.onerror = reject;
+          img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Photo Dropzone & File Input Triggers
+    bindEvent("photo-dropzone", "click", () => {
+      document.getElementById("edit-product-photo-file")?.click();
+    });
+
+    bindEvent("edit-product-photo-file", "change", async e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      try {
+        const { dataUrl, base64 } = await compressImageFile(file);
+        const itemNameVal = document.getElementById("edit-product-name")?.value.trim() || "";
+        const baseSlug = slugifyText(itemNameVal || file.name.replace(/\.[^/.]+$/, ""));
+        const cleanFilename = `${baseSlug}-${Date.now().toString().slice(-4)}.jpg`;
+        const repoPath = `images/${cleanFilename}`;
+
+        currentEditorPhotoDataUrl = dataUrl;
+        currentEditorPhotoBase64 = base64;
+        currentEditorPhotoFilename = cleanFilename;
+
+        const pathInput = document.getElementById("edit-product-image-path");
+        if (pathInput) pathInput.value = repoPath;
+        const previewImg = document.getElementById("edit-photo-preview-img");
+        if (previewImg) {
+          previewImg.src = dataUrl;
+          previewImg.classList.remove("hidden");
+        }
+        document.getElementById("edit-photo-placeholder")?.classList.add("hidden");
+        document.getElementById("btn-download-single-photo")?.classList.remove("hidden");
+      } catch (err) {
+        showOwnerBanner("Could not process that photo. Please try another JPG or PNG image.", "error");
+      }
+    });
+
+    // Download compressed single photo file (manual backup)
+    bindEvent("btn-download-single-photo", "click", () => {
+      if (!currentEditorPhotoDataUrl) return;
+      const a = document.createElement("a");
+      a.href = currentEditorPhotoDataUrl;
+      a.download = currentEditorPhotoFilename || "product-photo.jpg";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+
+    // Open Add New Product Editor
+    function openProductEditor(index = -1) {
+      const card = document.getElementById("product-editor-card");
+      if (!card) return;
+      card.classList.remove("hidden");
+      const indexInput = document.getElementById("edit-product-index");
+      if (indexInput) indexInput.value = index;
+
+      currentEditorPhotoDataUrl = "";
+      currentEditorPhotoBase64 = "";
+      currentEditorPhotoFilename = "";
+      const fileInput = document.getElementById("edit-product-photo-file");
+      if (fileInput) fileInput.value = "";
+      document.getElementById("btn-download-single-photo")?.classList.add("hidden");
+
+      const previewImg = document.getElementById("edit-photo-preview-img");
+      const placeholder = document.getElementById("edit-photo-placeholder");
+
+      if (index >= 0 && activeProducts[index]) {
+        const item = activeProducts[index];
+        document.getElementById("editor-card-title").textContent = `Edit Item: ${item.name}`;
+        document.getElementById("edit-product-name").value = item.name || "";
+        document.getElementById("edit-product-category").value = item.category || "Resin Art";
+        document.getElementById("edit-product-pricing-type").value = item.pricingType || "fixed";
+        document.getElementById("edit-product-price").value = item.price || 0;
+        document.getElementById("edit-product-description").value = item.description || "";
+        document.getElementById("edit-product-image-path").value = item.image || "";
+
+        const existingSrc = resolveProductImageSrc(item);
+        if (existingSrc && previewImg && placeholder) {
+          previewImg.src = existingSrc;
+          previewImg.classList.remove("hidden");
+          placeholder.classList.add("hidden");
+        } else if (previewImg && placeholder) {
+          previewImg.classList.add("hidden");
+          placeholder.classList.remove("hidden");
+        }
+      } else {
+        document.getElementById("editor-card-title").textContent = "Add Brand-New Item";
+        document.getElementById("edit-product-name").value = "";
+        document.getElementById("edit-product-category").value = "Resin Art";
+        document.getElementById("edit-product-pricing-type").value = "fixed";
+        document.getElementById("edit-product-price").value = "";
+        document.getElementById("edit-product-description").value = "";
+        document.getElementById("edit-product-image-path").value = "";
+        if (previewImg && placeholder) {
+          previewImg.classList.add("hidden");
+          placeholder.classList.remove("hidden");
+        }
+      }
+
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    bindEvent("btn-new-product", "click", () => openProductEditor(-1));
+    bindEvent("btn-cancel-product-edit", "click", () => {
+      document.getElementById("product-editor-card")?.classList.add("hidden");
+    });
+
+    // Save Added or Edited Item to Catalog
+    bindEvent("btn-save-product-item", "click", () => {
+      const index = parseInt(document.getElementById("edit-product-index")?.value || "-1", 10);
+      const name = document.getElementById("edit-product-name")?.value.trim() || "";
+      const category = document.getElementById("edit-product-category")?.value.trim() || "Resin Art";
+      const pricingType = document.getElementById("edit-product-pricing-type")?.value || "fixed";
+      const rawPrice = parseFloat(document.getElementById("edit-product-price")?.value || "0");
+      const price = isNaN(rawPrice) || rawPrice < 0 ? 0 : rawPrice;
+      const description = document.getElementById("edit-product-description")?.value.trim() || "";
+      let imagePath = document.getElementById("edit-product-image-path")?.value.trim() || "";
+
+      if (!name) {
+        showOwnerBanner("Please enter an Item Name before saving.", "error");
+        return;
+      }
+
+      let priceLabel = "Custom Quote";
+      if (pricingType === "fixed" && price > 0) {
+        priceLabel = `$${Number.isInteger(price) ? price : price.toFixed(2)}`;
+      } else if (pricingType === "starting" && price > 0) {
+        priceLabel = `From $${Number.isInteger(price) ? price : price.toFixed(2)}`;
+      }
+
+      if (!imagePath) {
+        imagePath = `images/${slugifyText(name)}.jpg`;
+      }
+
+      // Queue uploaded photo for GitHub publishing
+      if (currentEditorPhotoBase64) {
+        pendingPhotoUploads[imagePath] = {
+          base64: currentEditorPhotoBase64,
+          dataUrl: currentEditorPhotoDataUrl,
+          fileName: currentEditorPhotoFilename
+        };
+      }
+
+      const existingId = index >= 0 && activeProducts[index]
+        ? activeProducts[index].id
+        : `${slugifyText(name)}-${Date.now().toString().slice(-4)}`;
+
+      const updatedItem = {
+        id: existingId,
+        name,
+        category,
+        price,
+        priceLabel,
+        pricingType,
+        image: imagePath,
+        description
+      };
+
+      if (currentEditorPhotoDataUrl) {
+        updatedItem.previewDataUrl = currentEditorPhotoDataUrl;
+      } else if (index >= 0 && activeProducts[index] && activeProducts[index].previewDataUrl) {
+        updatedItem.previewDataUrl = activeProducts[index].previewDataUrl;
+      }
+
+      if (index >= 0) {
+        activeProducts[index] = updatedItem;
+      } else {
+        activeProducts.unshift(updatedItem);
+      }
+
+      persistLocalCatalog();
+      refreshAllCatalogViews();
+      document.getElementById("product-editor-card").classList.add("hidden");
+      showOwnerBanner(
+        `<strong>"${name}" saved!</strong> Your live storefront preview and order form are updated. Click <strong>"Publish Live to GitHub"</strong> when ready to push changes to everyone.`,
+        "success"
+      );
+    });
+
+    function persistLocalCatalog() {
+      try {
+        localStorage.setItem(CATALOG_OVERRIDE_KEY, JSON.stringify(activeProducts));
+      } catch (e) {}
+    }
+
+    // Render Manageable Product Rows inside Owner Dashboard
+    function renderOwnerProductsList() {
+      const listEl = document.getElementById("owner-products-list");
+      document.getElementById("owner-item-count").textContent = activeProducts.length;
+
+      listEl.innerHTML = activeProducts.map((item, idx) => {
+        const imgSrc = resolveProductImageSrc(item);
+        const priceDisplay = item.priceLabel || (item.price > 0 ? `$${item.price}` : "Custom Quote");
+        return `
+          <div class="bg-white rounded-2xl p-3.5 border border-terracotta/15 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-14 h-14 rounded-xl bg-blush overflow-hidden shrink-0 flex items-center justify-center border border-terracotta/10">
+                ${imgSrc ? `<img src="${imgSrc}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.onerror=null; this.remove();" />` : `<span class="text-xs font-bold text-terracotta">M&amp;D</span>`}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-sm text-plum truncate">${item.name}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-goldLight text-plum text-[11px] font-bold shrink-0">${priceDisplay}</span>
+                </div>
+                <span class="block text-xs text-muted truncate">${item.category} &bull; ${item.description || "No description"}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="moveCatalogProduct(${idx}, -1)" title="Move Up"
+                class="p-2 rounded-xl bg-cream hover:bg-blush text-plum text-xs font-bold ${idx === 0 ? 'opacity-30 pointer-events-none' : ''}">
+                &uarr;
+              </button>
+              <button type="button" onclick="moveCatalogProduct(${idx}, 1)" title="Move Down"
+                class="p-2 rounded-xl bg-cream hover:bg-blush text-plum text-xs font-bold ${idx === activeProducts.length - 1 ? 'opacity-30 pointer-events-none' : ''}">
+                &darr;
+              </button>
+              <button type="button" onclick="openProductEditor(${idx})"
+                class="px-3 py-2 rounded-xl bg-blush hover:bg-terracotta text-terracotta hover:text-white text-xs font-bold transition-colors">
+                Edit
+              </button>
+              <button type="button" onclick="deleteCatalogProduct(${idx})"
+                class="px-3 py-2 rounded-xl bg-cream hover:bg-red-600 text-muted hover:text-white text-xs font-bold transition-colors">
+                Delete
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function moveCatalogProduct(index, direction) {
+      const target = index + direction;
+      if (target < 0 || target >= activeProducts.length) return;
+      const temp = activeProducts[index];
+      activeProducts[index] = activeProducts[target];
+      activeProducts[target] = temp;
+      persistLocalCatalog();
+      refreshAllCatalogViews();
+    }
+
+    function deleteCatalogProduct(index) {
+      const removed = activeProducts.splice(index, 1)[0];
+      persistLocalCatalog();
+      refreshAllCatalogViews();
+      if (removed) {
+        showOwnerBanner(`Removed "${removed.name}" from catalog.`, "info");
+      }
+    }
+
+    bindEvent("btn-reset-default-catalog", "click", () => {
+      activeProducts = [...DEFAULT_PRODUCTS];
+      try { localStorage.removeItem(CATALOG_OVERRIDE_KEY); } catch (e) {}
+      refreshAllCatalogViews();
+      showOwnerBanner("Catalog reset back to original default items.", "info");
+    });
+
+    // Clean products.json payload (strips temporary previewDataUrl before exporting/committing)
+    function getCleanProductsJsonString() {
+      const cleanList = activeProducts.map(item => ({
+        id: item.id,
+        name: item.name,
+        category: item.category,
+        price: item.price,
+        priceLabel: item.priceLabel,
+        pricingType: item.pricingType,
+        image: item.image,
+        description: item.description
+      }));
+      return JSON.stringify(cleanList, null, 2);
+    }
+
+    // Download products.json fallback
+    bindEvent("btn-download-catalog-json", "click", () => {
+      const blob = new Blob([getCleanProductsJsonString()], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "products.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showOwnerBanner("Downloaded products.json! Upload it (and any new photo files) to your GitHub repo.", "success");
+    });
+
+    // Helper: Commit a single file (photo or products.json) to GitHub via Contents API
+    async function commitFileToGitHub({ owner, repo, branch, token, path, contentBase64, message }) {
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}`;
+      let sha = undefined;
+
+      // Check if file already exists to get its current SHA
+      const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Accept": "application/vnd.github+json"
+        }
+      });
+      if (checkRes.ok) {
+        const existingData = await checkRes.json();
+        sha = existingData.sha;
+      }
+
+      const bodyPayload = {
+        message,
+        content: contentBase64,
+        branch
+      };
+      if (sha) bodyPayload.sha = sha;
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(bodyPayload)
+      });
+
+      if (!putRes.ok) {
+        const errJson = await putRes.json().catch(() => ({}));
+        throw new Error(errJson.message || `GitHub API error (${putRes.status})`);
+      }
+      return putRes.json();
+    }
+
+    // One-Click Publish Live to GitHub (Uploads any new photos + commits products.json)
+    bindEvent("btn-publish-github", "click", async () => {
+      const cfg = getOwnerConfig();
+      if (!cfg.ghOwner || !cfg.ghRepo || !cfg.ghToken) {
+        document.getElementById("github-settings-panel")?.classList.remove("hidden");
+        showOwnerBanner(
+          "Please enter your GitHub Username, Repository Name, and Personal Access Token in the setup box above first, then click Save Connection.",
+          "error"
+        );
+        return;
+      }
+
+      const pubLabel = document.getElementById("publish-github-label");
+      const origText = pubLabel ? pubLabel.textContent : "Publish Live to GitHub";
+      if (pubLabel) pubLabel.textContent = "Publishing...";
+
+      try {
+        // 1. Upload any newly added compressed photos into images/
+        const photoPaths = Object.keys(pendingPhotoUploads);
+        for (const path of photoPaths) {
+          const photoObj = pendingPhotoUploads[path];
+          await commitFileToGitHub({
+            owner: cfg.ghOwner,
+            repo: cfg.ghRepo,
+            branch: cfg.ghBranch || "main",
+            token: cfg.ghToken,
+            path: path,
+            contentBase64: photoObj.base64,
+            message: `Add product photo ${path} via M&D's Shop Manager`
+          });
+          delete pendingPhotoUploads[path];
+        }
+
+        // 2. Commit updated products.json
+        const jsonString = getCleanProductsJsonString();
+        const jsonBase64 = btoa(unescape(encodeURIComponent(jsonString)));
+
+        await commitFileToGitHub({
+          owner: cfg.ghOwner,
+          repo: cfg.ghRepo,
+          branch: cfg.ghBranch || "main",
+          token: cfg.ghToken,
+          path: "products.json",
+          contentBase64: jsonBase64,
+          message: "Update catalog items, photos & pricing via M&D's Shop Manager"
+        });
+
+        showOwnerBanner(
+          "<strong>Published Live to GitHub!</strong> Your new items, photos, and prices will appear on your live website in about 60 seconds.",
+          "success"
+        );
+      } catch (err) {
+        showOwnerBanner(
+          `Publish failed: ${err.message}. Check your GitHub Token permissions (Contents: Read & Write) or use "Download products.json".`,
+          "error"
+        );
+      } finally {
+        if (pubLabel) pubLabel.textContent = origText;
+      }
+    });
+
+    // Boot catalog, navigation, and form safely on page load
+    function bootApp() {
+      initNavigationAndYear();
+      initCatalog();
+    }
+
+    if (document.readyState === "loading") {
+      window.addEventListener("DOMContentLoaded", bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
